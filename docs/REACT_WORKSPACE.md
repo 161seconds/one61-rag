@@ -1,13 +1,17 @@
 # One61 React Workspace
 
-Giao diện React + Tailwind CSS 4 lấy cảm hứng từ macOS: khung toàn màn hình,
-sidebar, chế độ sáng/tối, bố cục thích ứng với điện thoại. Không có dock hay wallpaper.
+Giao diện React + Tailwind CSS 4 lấy cảm hứng từ macOS: landing page, hình nền,
+một cửa sổ và dock. Trên điện thoại, cửa sổ tràn màn hình và dock thành thanh tab.
+
+Địa chỉ theo hash: rỗng là landing, `#chat`, `#documents`, `#saved` mở thẳng ứng dụng.
+Nút đỏ về landing, vàng thu cửa sổ xuống dock, xanh phóng to.
 
 Dùng pnpm 11.8.0, ghim trong `packageManager`. Chỉ cho phép script cài đặt
 của `esbuild` qua `pnpm-workspace.yaml`.
 
-Styles nằm trong utility classes của JSX. `src/tailwind.css` chỉ chứa import
-Tailwind và cấu hình variants; không có CSS component viết tay.
+Styles nằm trong utility classes của JSX. `src/tailwind.css` chứa token màu theo
+`data-theme`, chuyển cảnh, hiệu ứng dock và kiểu chữ Markdown. Thêm giao diện mới:
+khai báo bộ token ở đó và thêm một mục vào `themes` trong `App.jsx`.
 
 ## Chạy phát triển
 
@@ -39,8 +43,8 @@ cd ..
 uv run python -m src.main
 ```
 
-Mở `http://localhost:8000/demo`. FastAPI phục vụ tài nguyên tại `/ui/`.
-Nếu chưa build, `/demo` vẫn phục vụ console HTML cũ. Docker tự build React.
+Mở `http://localhost:8000/` hoặc `/demo`. FastAPI phục vụ tài nguyên tại `/ui/`.
+Nếu chưa build, trang này vẫn phục vụ console HTML cũ. Docker tự build React.
 
 ## Chức năng
 

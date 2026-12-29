@@ -375,6 +375,7 @@ async def test_list_documents(conversation_id: str):
     }
 
 
+@app.get("/")
 @app.get("/demo")
 async def demo_page():
     html_path = frontend_dist / "index.html"

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadWorkspace, requestChat, validateFile } from './data.mjs';
+import { loadWorkspace, requestChat, validateFile, viewFromHash } from './data.mjs';
 
 test('restores valid conversations; rejects corrupt local data', () => {
   const workspace = [{ id: 'session', title: 'Tra cứu', messages: [{ id: 'msg', role: 'user', text: 'Xin chào' }], documents: [] }];
@@ -41,4 +41,9 @@ test('upload boundary rejects empty, oversized, unsupported files', () => {
   assert.match(validateFile({ name: 'empty.txt', size: 0 }), /trống/);
   assert.match(validateFile({ name: 'large.pdf', size: 26 * 1024 * 1024 }), /25 MB/);
   assert.match(validateFile({ name: 'app.exe', size: 100 }), /PDF/);
+});
+
+test('opens the view named in the address; anything else opens the landing page', () => {
+  for (const view of ['chat', 'documents', 'saved']) assert.equal(viewFromHash(`#${view}`), view);
+  for (const hash of ['', '#', '#unknown', '#chat/1', '#constructor']) assert.equal(viewFromHash(hash), 'landing');
 });

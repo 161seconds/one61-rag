@@ -58,3 +58,8 @@ export function validateFile(file) {
   if (!/\.(pdf|docx|txt|md|csv|json)$/i.test(file.name)) return 'Hỗ trợ PDF, DOCX, TXT, MD, CSV và JSON.';
   return '';
 }
+
+export function viewFromHash(hash) {
+  const view = hash.slice(1);
+  return ['chat', 'documents', 'saved'].includes(view) ? view : 'landing';
+}

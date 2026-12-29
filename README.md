@@ -9,7 +9,8 @@ An agentic RAG assistant for logistics. Ask questions about shipments, customs, 
 - Fast and reasoning modes, with source citations and verification metadata when available.
 - Conversation-scoped document uploads: PDF, DOCX, TXT, MD, CSV, and JSON. The workspace limits files to 25 MB each.
 - Conversation history, saved answers, search, and JSON export.
-- Four appearance options: Light, Dark, Dr. Doom, and Dr. Strange. History and appearance preferences are saved in the current browser.
+- A landing page where visitors can start with a question, and a macOS-style desktop with a window and dock.
+- Four appearance options, each with its own wallpaper: Light, Dark, Dr. Doom, and Dr. Strange. History and appearance preferences are saved in the current browser.
 
 ## How questions are answered
 
@@ -109,7 +110,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open **http://localhost:5173/ui/**. Vite proxies `/api/*` and `/health` to `http://127.0.0.1:8000`.
+Open **http://localhost:5173/ui/** for the landing page, or **http://localhost:5173/ui/#chat** to go straight to chat. Vite proxies `/api/*` and `/health` to `http://127.0.0.1:8000`.
 
 Chat and document uploads require the API on port 8000.
 
@@ -123,7 +124,7 @@ cd ..
 uv run uvicorn src.main:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-Open **http://localhost:8000/demo**. FastAPI serves the built React app and its assets under `/ui/`. The `pnpm build` step creates `frontend/dist/index.html` for `/demo`.
+Open **http://localhost:8000/** (or `/demo`); add `#chat` to go straight to chat. FastAPI serves the built React app and its assets under `/ui/`. The `pnpm build` step creates `frontend/dist/index.html` for both addresses.
 
 The Dockerfile builds the React workspace before packaging the Python service.
 
@@ -140,7 +141,7 @@ See `/docs` for complete request and response schemas.
 | `POST` | `/api/dashboard/analyze` | Analyze supplied dashboard statistics |
 | `GET` | `/api/stats` | Read retrieval and cache status |
 | `GET` | `/health` | Read service status and `rag_initialized` |
-| `GET` | `/demo` | Open the built workspace |
+| `GET` | `/`, `/demo` | Open the built landing page and workspace |
 
 Send this example body to `POST /api/chat` using Swagger UI or an API client.
 
